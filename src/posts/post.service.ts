@@ -21,6 +21,10 @@ export class PostService {
   }
 
   findAll() {
-    return this.db.select().from(posts);
+    return this.db.query.posts.findMany({
+      with: {
+        author: true,
+      },
+    });
   }
 }

@@ -21,6 +21,10 @@ export class UserService {
   }
 
   findAll() {
-    return this.db.select().from(users);
+    return this.db.query.users.findMany({
+      with: {
+        posts: true,
+      },
+    });
   }
 }

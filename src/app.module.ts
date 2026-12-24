@@ -4,6 +4,7 @@ import { DrizzleModule } from '@nestjs/drizzle';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { relations } from './db/relations.js';
 import { UsersModule } from './users/users.module.js';
 import { PostsModule } from './posts/posts.module.js';
 
@@ -17,6 +18,7 @@ import { PostsModule } from './posts/posts.module.js';
       useFactory: (configService: ConfigService) => ({
         drizzle,
         connection: configService.getOrThrow<string>('DATABASE_URL'),
+        relations,
       }),
       inject: [ConfigService],
     }),
